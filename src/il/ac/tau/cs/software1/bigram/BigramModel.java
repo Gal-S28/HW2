@@ -130,10 +130,10 @@ public class BigramModel {
             for (int i = 0; i < tokens.length - 1; i++) {
                 String next = normalizeWord(tokens[i + 1]);
                 if (curr != null && next != null) {
-                    int index_curr = findIndex(vocabulary, curr);
-                    int index_next = findIndex(vocabulary, next);
-                    if (index_curr != ELEMENT_NOT_FOUND && index_next != ELEMENT_NOT_FOUND) {
-                        counts[index_curr][index_next]++;
+                    int indexCurr = findIndex(vocabulary, curr);
+                    int indexNext = findIndex(vocabulary, next);
+                    if (indexCurr != ELEMENT_NOT_FOUND && indexNext != ELEMENT_NOT_FOUND) {
+                        counts[indexCurr][indexNext]++;
                     }
                 }
                 curr = next;
@@ -179,7 +179,7 @@ public class BigramModel {
 
         mVocabulary = new String[vocabularyLen];
         for (int i = 0; i < vocabularyLen; i++) {
-            mVocabulary[i] = vocReader.readLine().split(",")[1];
+            mVocabulary[i] = vocReader.readLine().split(",", 2)[1];
         }
         vocReader.close();
 
